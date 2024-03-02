@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PHPiggy</title>
+    <title><?php echo e($title); ?> - PHPiggy</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,9 +12,9 @@
     <link rel="stylesheet" href="/assets/main.css" />
 </head>
 
-<body class="bg-indigo-50 font-['Outfit']" style="margin-top: 56px;">
+<body class="bg-indigo-50 font-['Outfit']" style="padding-top: 56px; height: 3000px;">
     <!-- Start Header -->
-    <header class="bg-indigo-900" style="position: fixed; top: 0px; width: 100%;">
+    <header class="bg-indigo-900" style="position: fixed; top: 0px; width: 100%; z-index: 100;">
         <nav class="mx-auto flex container items-center justify-between py-4" aria-label="Global">
             <a href="/" class="-m-1.5 p-1.5 text-white text-2xl font-bold">PHPiggy</a>
             <!-- Navigation Links -->

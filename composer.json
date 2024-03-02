@@ -7,6 +7,9 @@
         "psr-4": {
             "Framework\\": "source/Framework",
             "App\\": "source/App"
-        }
+        },
+        "files": [
+            "source/App/Config/Routes.php"
+        ]
     }
 }
