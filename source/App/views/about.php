@@ -8,7 +8,7 @@
     <hr />
 
     <!-- Escaping Data -->
-    <p>Escaping Data: <?php echo e($dangerousData); ?></p>
+    <p>Escaping Data:</p>
 </section>
 <!-- End Main Content Area -->
 
