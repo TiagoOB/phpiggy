@@ -27,8 +27,9 @@
             <span class="text-gray-700">Country</span>
             <select name="country" class="block w-full mt-1 rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
                 <option value="USA">USA</option>
-                <option value="Canada" <?php echo $oldFormData['country'] ?? false === 'Canada' ? 'selected' : ''; ?>>Canada</option>
-                <option value="Mexico" <?php echo $oldFormData['country'] ?? false === 'Mexico' ? 'selected' : ''; ?>>Mexico</option>
+                <option value="Canada" <?php echo ($oldFormData['country'] ?? '') === 'Canada' ? 'selected' : ''; ?>>Canada</option>
+                <option value="Mexico" <?php echo ($oldFormData['country'] ?? '') === 'Mexico' ? 'selected' : ''; ?>>Mexico</option>
+                <option value="Portugal" <?php echo ($oldFormData['country'] ?? '') === 'Portugal' ? 'selected' : ''; ?>>Portugal</option>
                 <option value="Invalid">Invalid Country</option>
             </select>
             <?php if (array_key_exists('country', $errors)) : ?>
@@ -40,7 +41,7 @@
         <!-- Social Media URL -->
         <label class="block">
             <span class="text-gray-700">Social Media URL</span>
-            <input value="<?php echo e($oldFormData['url'] ?? ''); ?>" name="socialMediaURL" type="text" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" placeholder="" />
+            <input value="<?php echo e($oldFormData['socialMediaURL'] ?? ''); ?>" name="socialMediaURL" type="text" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50" placeholder="" />
             <?php if (array_key_exists('socialMediaURL', $errors)) : ?>
                 <div class="bg-gray-100 mt-2 p-2 text-red-500">
                     <?php echo e($errors['socialMediaURL'][0]); ?>
@@ -87,6 +88,7 @@
             Submit
         </button>
     </form>
+    <?php var_dump($oldFormData); ?>
 </section>
 
 <?php include $this->resolve("partials/_footer.php"); ?>
