@@ -6,6 +6,8 @@ namespace App\Config;
 
 use Framework\App;
 use App\Middleware\{
+    CSRFGuardMiddleware,
+    CSRFTokenMiddleware,
     FlashMiddleware,
     SessionMiddleware,
     TemplateDataMiddleware,
@@ -14,6 +16,8 @@ use App\Middleware\{
 
 function registerMiddleware(App $app)
 {
+    $app->addMiddleware(CSRFGuardMiddleware::class);
+    $app->addMiddleware(CSRFTokenMiddleware::class);
     $app->addMiddleware(TemplateDataMiddleware::class);
     $app->addMiddleware(ValidationExceptionMiddleware::class);
     $app->addMiddleware(FlashMiddleware::class);
