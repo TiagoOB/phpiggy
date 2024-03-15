@@ -6,7 +6,8 @@ use Framework\TemplateEngine;
 use App\Config\Paths;
 use App\Services\{
     UserService,
-    ValidatorService
+    ValidatorService,
+    TransactionService
 };
 use Framework\{
     Container,
@@ -25,5 +26,10 @@ return [
         $db = $container->get(Database::class);
 
         return new UserService($db);
+    },
+    TransactionService::class => function (Container $container) {
+        $db = $container->get(Database::class);
+
+        return new TransactionService($db);
     }
 ];
