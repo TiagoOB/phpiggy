@@ -6,6 +6,7 @@ require __DIR__ . '/../../vendor/autoload.php';
 
 use Framework\App;
 use App\Config\Paths;
+use App\Controllers\ErrorController;
 use Dotenv\Dotenv;
 
 use function App\Config\{registerRoutes, registerMiddleware};

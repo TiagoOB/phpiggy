@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Framework\TemplateEngine;
 use App\Config\Paths;
 use App\Services\{
+    ReceiptService,
     UserService,
     ValidatorService,
     TransactionService
@@ -31,5 +32,10 @@ return [
         $db = $container->get(Database::class);
 
         return new TransactionService($db);
+    },
+    ReceiptService::class => function (Container $container) {
+        $db = $container->get(Database::class);
+
+        return new ReceiptService($db);
     }
 ];
